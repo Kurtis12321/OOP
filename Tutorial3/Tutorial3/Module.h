@@ -10,15 +10,15 @@ class Module
 private:
 	double moduleMark;
 	std::string moduleTitle;
-	std::vector<Assessment> Assessments;
+	std::vector<Assessment> assessments;
 
 public:
 	Module(std::string title);
+	~Module(void);
 
-	void addCourseworks(Coursework cw, int cwNum);
-	void addExam(Exam exam);
-	int calculateModuleMark();
-	void displayAssessments();
+	void addAssessment(Assessment *pAssessment, int i);
+	void addExam(Assessment *pAssessment);
+	double calculateModuleMark();
 };
 
 #endif

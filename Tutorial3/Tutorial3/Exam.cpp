@@ -1,6 +1,6 @@
 #include "Exam.h"
 
-void Exam::enterMark()
+void Exam::enterMark(void)
 {
 	do
 	{
@@ -9,13 +9,19 @@ void Exam::enterMark()
 	} while ((mark < 0) || (mark > 100));
 }
 
-void Exam::enterWeighting(double weightingA)
+void Exam::enterWeighting(void)
 {
-	weighting = weightingA;
+	setWeighting(weighting);
 	std::cout << "Calculated exam weighting = " << weighting << std::endl;
 }
 
-void Exam::enterTitle()
+void Exam::setWeighting(double examWeighting)
+{
+	weighting = examWeighting;
+	std::cout << "Calculated exam weighting = " << weighting << std::endl;
+}
+
+void Exam::enterTitle(void)
 {
 	std::cout << "Enter exam title = ";
 	std::cin >> title;

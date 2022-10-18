@@ -9,16 +9,22 @@ protected:
 	int mark;
 	double weighting;
 	std::string title;
-
+	int assessmentNum;
+	
 public:
+	Assessment();
+	
+	virtual void enterMark(void) {}
+	virtual void enterWeighting(void) {}
+	virtual void enterTitle(void) {}
+	virtual ~Assessment() = default;
 
-	virtual void enterMark();
-	virtual void enterWeighting();
-	virtual void enterTitle();
+	float getWeighting() { return weighting; }
+	int getMark() { return mark; }
+	std::string getTitle() { return title; }
 
-	void getWeighting();
-	void getMark();
-	void getTitle();
+	void setWeighting(double w) { weighting = w; }
+	void setAssessmentNumber(int num) { assessmentNum = num; }
 };
 
 #endif

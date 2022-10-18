@@ -3,12 +3,12 @@
 
 #include "Assessment.h"
 
-class Coursework : protected Assessment
+class Coursework : public Assessment
 {
 public:
-	void enterMark();
-	void enterWeighting();
-	void enterTitle();
+	void enterMark(void);
+	void enterWeighting(void);
+	void enterTitle(void);
 };
 
 #endif // !COURSEWORK_H

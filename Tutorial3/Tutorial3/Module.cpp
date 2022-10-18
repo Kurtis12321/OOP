@@ -1,51 +1,50 @@
 #include "Module.h"
 
-Module::Module(std::string title)
+Module::Module(std::string title) : moduleMark(0.0)
 {
 	std::cout << "Module: " << title << " created!" << std::endl << std::endl;
 }
 
-void Module::addCourseworks(Coursework cw, int cwNum)
+Module::~Module()
 {
-	Courseworks.clear();
-	unsigned int numberOfCourseworks = 0;
-	std::cout << "Enter number of courseworks = ";
-	std::cin >> numberOfCourseworks;
-
-	for (unsigned int i = 0; i < numberOfCourseworks; i++)
+	for (int i = 0; i < assessments.size(); i++)
 	{
-		Courseworks.push_back(Coursework());
-		Courseworks[i].setCourseworkNumber(i);
-		Courseworks[i].enterTitle();
-		Courseworks[i].enterWeighting();
-		Courseworks[i].enterMark();
+		delete assessments[i];
 	}
+	std::cout << "Module: " << title << " destroyed!" << std::endl << std::endl;
 }
 
-void Module::addExam(Exam exam)
+void Module::addAssessment(Assessment* pAssessment, int i)
 {
-	exam.enterTitle();
-	exam.enterMark();
-	double examWeighting = 1;
-
-	for (unsigned int i = 0; i < Courseworks.size(); i++)
-	{
-		examWeighting -= Courseworks[i].getWeighting();
-	}
-
-	exam.enterWeighting(examWeighting);
+	pAssessment->setAssessmentNumber(i);
+	pAssessment->enterTitle();
+	pAssessment->enterWeighting();
+	pAssessment->enterMark();
+	assessments.push_back(pAssessment);
 }
 
-int Module::calculateModuleMark()
+void Module::addExam(Assessment* pAssessment)
+{
+	double examWeighting = 1.0;
+	pAssessment->enterTitle();
+	pAssessment->enterMark();
+	for (int i = 0; i < assessments.size(); i++)
+	{
+		examWeighting -= assessments[i]->getWeighting();
+	}
+	pAssessment->setWeighting(examWeighting);
+	assessments.push_back(pAssessment);
+}
+
+double Module::calculateModuleMark(void)
 {
 	moduleMark = 0;
 
-	for (unsigned int i = 0; i < Courseworks.size(); i++)
+	for (unsigned int i = 0; i < assessments.size(); i++)
 	{
-		moduleMark += Courseworks[i].getMark() * Courseworks[i].getWeighting();
+		moduleMark += assessments[i]->getMark() * assessments[i]->getWeighting();
 	}
 
-	moduleMark += exam.getMark() * exam.getWeighting();
-
+	std::cout << "Module Mark: " << moduleMark << std::endl << std::endl;
 	return moduleMark;
 }
