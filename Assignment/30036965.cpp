@@ -1,8 +1,3 @@
-//name the file using your student ID
-//e.g 012345678.cpp
-
-
-// do not change the declaration section !
 #include <iostream>
 using namespace std;
 
@@ -88,47 +83,46 @@ private:
 //-------------------------------YOUR implementation goes here!!!-----------------------
 
 Node::Node(int value, Node* nextptr, Node* prevptr, int currentpriority) {
-	cout << "not implemented yet" << endl;
+    this->value = value;
+    this->next = nextptr;
+    this->prev = prevptr;
+    this->priority = currentpriority;
 }
 
 
 int Node::getVal(void) {
-	cout << "not implemented yet" << endl;
-	return 0; //needs changing
+	return this->value;
 }
 
 Node* Node::getNext(void) {
-	cout << "not implemented yet" << endl;
-	return nullptr; //needs changing
+	return next;
 }
 
 
 Node* Node::getPrev(void) {
-	cout << "not implemented yet" << endl;
-	return nullptr; //needs changing
+	return prev;
 }
 
 void Node::setVal(int value) {
-	cout << "not implemented yet" << endl;
+    this->value = value;
 }
 
 
 void Node::setPrev(Node* prevptr) {
-	cout << "not implemented yet" << endl;
+    this->prev = prevptr;
 }
 
 void Node::setNext(Node* nextptr) {
-	cout << "not implemented yet" << endl;
+    this->next = nextptr;
 }
 
 
 int Node::getPriority(void) {
-	cout << "not implemented yet" << endl;
-	return 0; //needs changing
+	return this->priority;
 };
 
 void Node::setPriority(int priority) {
-	cout << "not implemented yet" << endl;
+    this->priority = priority;
 };
 
 Stack::Stack(void) {
@@ -153,27 +147,63 @@ int Stack::Pop(void) {
 	return 0; //needs changing
 }
 
-
 Queue::Queue(void) {
-	cout << "not implemented yet" << endl;
+    this->front = nullptr;
+    this->back = nullptr;
 }
 
 
 Queue::~Queue(void) {
-	cout << "not implemented yet" << endl;
+    while (this->front != nullptr)
+    {
+        delete NodeDequeue();
+    }
 }
 
 void Queue::Enqueue(int i, int priority) {
-	cout << "not implemented yet" << endl;
+    Node* tmp = new Node(i, back, nullptr, priority);
+    this->back = tmp;
+
+    if (this->front == nullptr)
+    {
+        this->front = this->back;
+    }
+    else
+    {
+        tmp = this->back->getNext();
+        tmp->setPrev(this->back);
+    }
 }
 
 int Queue::Dequeue(void) {
-	cout << "not implemented yet" << endl;
-	return 0; //needs changing
+    Node* tmp = NodeDequeue();
+    int dequeueValue = 0;
+
+    if (tmp != nullptr)
+    {
+        dequeueValue = tmp->getVal();
+    }
+
+    if (this->front == nullptr)
+    {
+        this->back = this->front;
+    }
+
+    delete tmp;
+    return dequeueValue;
 }
 
 Node* Queue::NodeDequeue(void) {
-	return nullptr; //needs changing
+    Node* tmp = this->front;
+    if (this->front != nullptr)
+    {
+        this->front = this->front->getPrev();
+        if (this->front != nullptr)
+        {
+            this->front->setNext(nullptr);
+        }
+    }
+    return tmp;
 }
 
 
