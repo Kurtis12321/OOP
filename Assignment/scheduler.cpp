@@ -126,25 +126,38 @@ void Node::setPriority(int priority) {
 };
 
 Stack::Stack(void) {
-	cout << "not implemented yet" << endl;
+    top = nullptr;
 }
 
 Stack::~Stack(void) {
-	cout << "not implemented yet" << endl;
+	while (top != nullptr)
+    {
+        pop();
+    }
 }
 
 void Stack::Push(int value) {
-	cout << "not implemented yet" << endl;
+	Node* nodeToPush = new Node(value, top);
+    top = nodeToPush;
 }
 
 Node* Stack::NodePop(void) {
-	cout << "not implemented yet" << endl;
-	return nullptr; //needs changing
+    Node* nodeToPop = top;
+    top = top->getNext();
+    return nodeToPop;
 }
 
 int Stack::Pop(void) {
-	cout << "not implemented yet" << endl;
-	return 0; //needs changing
+	int popVal = 0;
+    if (top != nullptr)
+    {
+        popVal = top->getVal();
+        Node* temp = top;
+        top = top->getNext();
+        delete temp;
+    }
+    else throw "Stack is empty";
+    return popVal;
 }
 
 Queue::Queue(void) {
