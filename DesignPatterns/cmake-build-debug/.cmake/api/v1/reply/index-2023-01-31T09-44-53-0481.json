@@ -1,0 +1,108 @@
+{
+	"cmake" : 
+	{
+		"generator" : 
+		{
+			"multiConfig" : false,
+			"name" : "Unix Makefiles"
+		},
+		"paths" : 
+		{
+			"cmake" : "/Users/kurt/Library/Application Support/JetBrains/Toolbox/apps/CLion/ch-0/231.5920.6/CLion 2023.1 EAP.app/Contents/bin/cmake/mac/bin/cmake",
+			"cpack" : "/Users/kurt/Library/Application Support/JetBrains/Toolbox/apps/CLion/ch-0/231.5920.6/CLion 2023.1 EAP.app/Contents/bin/cmake/mac/bin/cpack",
+			"ctest" : "/Users/kurt/Library/Application Support/JetBrains/Toolbox/apps/CLion/ch-0/231.5920.6/CLion 2023.1 EAP.app/Contents/bin/cmake/mac/bin/ctest",
+			"root" : "/Users/kurt/Library/Application Support/JetBrains/Toolbox/apps/CLion/ch-0/231.5920.6/CLion 2023.1 EAP.app/Contents/bin/cmake/mac/share/cmake-3.24"
+		},
+		"version" : 
+		{
+			"isDirty" : false,
+			"major" : 3,
+			"minor" : 24,
+			"patch" : 2,
+			"string" : "3.24.2",
+			"suffix" : ""
+		}
+	},
+	"objects" : 
+	[
+		{
+			"jsonFile" : "codemodel-v2-791af03458a827303b7c.json",
+			"kind" : "codemodel",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 4
+			}
+		},
+		{
+			"jsonFile" : "cache-v2-a5487f32f76c6f14ec76.json",
+			"kind" : "cache",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 0
+			}
+		},
+		{
+			"jsonFile" : "cmakeFiles-v1-dcb5c412a3f8e8b4a023.json",
+			"kind" : "cmakeFiles",
+			"version" : 
+			{
+				"major" : 1,
+				"minor" : 0
+			}
+		},
+		{
+			"jsonFile" : "toolchains-v1-68fa967ba9b2e00a1522.json",
+			"kind" : "toolchains",
+			"version" : 
+			{
+				"major" : 1,
+				"minor" : 0
+			}
+		}
+	],
+	"reply" : 
+	{
+		"cache-v2" : 
+		{
+			"jsonFile" : "cache-v2-a5487f32f76c6f14ec76.json",
+			"kind" : "cache",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 0
+			}
+		},
+		"cmakeFiles-v1" : 
+		{
+			"jsonFile" : "cmakeFiles-v1-dcb5c412a3f8e8b4a023.json",
+			"kind" : "cmakeFiles",
+			"version" : 
+			{
+				"major" : 1,
+				"minor" : 0
+			}
+		},
+		"codemodel-v2" : 
+		{
+			"jsonFile" : "codemodel-v2-791af03458a827303b7c.json",
+			"kind" : "codemodel",
+			"version" : 
+			{
+				"major" : 2,
+				"minor" : 4
+			}
+		},
+		"toolchains-v1" : 
+		{
+			"jsonFile" : "toolchains-v1-68fa967ba9b2e00a1522.json",
+			"kind" : "toolchains",
+			"version" : 
+			{
+				"major" : 1,
+				"minor" : 0
+			}
+		}
+	}
+}
